@@ -1,0 +1,163 @@
+type: collection.insomnia.rest/5.0
+name: Tracking Refactor
+meta:
+  id: wrk_e63693f22d544f9790756e05242eae20
+  created: 1758939320987
+  modified: 1758939320987
+  description: ""
+collection:
+  - name: Local
+    meta:
+      id: fld_c94c60dac143411894dfae3a8d5cf2c1
+      created: 1759214745466
+      modified: 1759289004062
+      sortKey: -1759214745466
+      description: ""
+  - name: Prod
+    meta:
+      id: fld_29863321865a4ca193f791baa1d4fd1d
+      created: 1759214828738
+      modified: 1759214998787
+      sortKey: -1750773536311
+      description: ""
+  - name: Local Refactor Pagination
+    meta:
+      id: fld_e2a34e05df3d4f119066964452d2327c
+      created: 1759294829132
+      modified: 1759294829132
+      sortKey: -1754994140888.5
+      description: ""
+    children:
+      - url: http://localhost:3000/api/v1/checkpoints
+        name: Checkpoints
+        meta:
+          id: req_9912336d06f34018b4e81d7beac91de5
+          created: 1759294829133
+          modified: 1759294829133
+          isPrivate: false
+          description: ""
+          sortKey: -1759214766563
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "unitId": "UNIT002",
+                "trackingId": "TRK002",
+                "status": "DELIVERED",
+                "location": "Bogota, Colombia",
+                "description": "En ruta hacia destino 1"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        authentication:
+          type: bearer
+          prefix: Bearer
+          token: "{{ auth_token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/v1/tracking/TRK002?page=1&itemsPerPage=10
+        name: GetTracking
+        meta:
+          id: req_7f3f3fceb57744438701a1273270c903
+          created: 1759294829134
+          modified: 1759294829134
+          isPrivate: false
+          description: ""
+          sortKey: -1759214766313
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        authentication:
+          type: bearer
+          prefix: Bearer
+          token: "{{ auth_token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/v1/shipments?status=DELIVERED&?page=1&itemsPerPage=10
+        name: GetShipments
+        meta:
+          id: req_bfd7a2eaab944a788cdd0f64e82bd570
+          created: 1759294829134
+          modified: 1759294829134
+          isPrivate: false
+          description: ""
+          sortKey: -1759214766213
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        authentication:
+          type: bearer
+          prefix: Bearer
+          token: "{{ auth_token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_8ee730309fb17236b918fb2aa6322cb6db0c7570
+    created: 1758939320989
+    modified: 1759289004050
+  cookies:
+    - id: 2b85c56a-41ed-45ce-a68e-c659d1efdba1
+      key: _cfuvid
+      value: i3eXH7yFWhZ2EH_4yxE8o2GR5QoHHRBsBDhqf3A7XBM-1758945972470-0.0.1.1-604800000
+      domain: auth0.com
+      path: /
+      secure: true
+      httpOnly: true
+      creation: 2025-09-27T04:06:12.676Z
+      lastAccessed: 2025-09-27T04:06:12.676Z
+    - id: 08d1041c-be20-4025-a408-8fb7df341eb6
+      key: did
+      value: s%3Av0%3Ae3af5dd2-f21c-418c-afdf-dfb1d82f456f.KTdPnSLG%2FDw95d7doJDZcYht9AhOXrMLkRg%2BmBDMKhE
+      domain: dev-1768wir1gclcwi5v.us.auth0.com
+      path: /
+      secure: true
+      httpOnly: true
+      creation: 2025-09-27T04:50:04.522Z
+      hostOnly: true
+      lastAccessed: 2025-09-27T04:50:04.522Z
+    - id: 3c715201-9da2-4f38-acd7-f9e4e4ce162f
+      key: did_compat
+      value: s%3Av0%3Ae3af5dd2-f21c-418c-afdf-dfb1d82f456f.KTdPnSLG%2FDw95d7doJDZcYht9AhOXrMLkRg%2BmBDMKhE
+      domain: dev-1768wir1gclcwi5v.us.auth0.com
+      path: /
+      secure: true
+      httpOnly: true
+      creation: 2025-09-27T04:50:04.523Z
+      hostOnly: true
+      lastAccessed: 2025-09-27T04:50:04.523Z
+environments:
+  name: Base Environment
+  meta:
+    id: env_8ee730309fb17236b918fb2aa6322cb6db0c7570
+    created: 1758939320988
+    modified: 1759289004061
+    isPrivate: false
+  data:
+    prod_url: https://tracking-api-6omx.onrender.com
+    auth_token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik1QUHV4a0ttU1Z4TmZMRTlsTXRtSSJ9.eyJpc3MiOiJodHRwczovL2Rldi0xNzY4d2lyMWdjbGN3aTV2LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiJhdXRoMHw2OGQ3NWZjOWE2YWU0YTQ0ZjA1ZjE4NmIiLCJhdWQiOlsiaHR0cHM6Ly9kZXYtMTc2OHdpcjFnY2xjd2k1di51cy5hdXRoMC5jb20vYXBpL3YyLyIsImh0dHBzOi8vZGV2LTE3Njh3aXIxZ2NsY3dpNXYudXMuYXV0aDAuY29tL3VzZXJpbmZvIl0sImlhdCI6MTc1OTI4OTAwMywiZXhwIjoxNzU5Mzc1NDAzLCJzY29wZSI6Im9wZW5pZCBwcm9maWxlIGVtYWlsIHJlYWQ6Y3VycmVudF91c2VyIHVwZGF0ZTpjdXJyZW50X3VzZXJfbWV0YWRhdGEgZGVsZXRlOmN1cnJlbnRfdXNlcl9tZXRhZGF0YSBjcmVhdGU6Y3VycmVudF91c2VyX21ldGFkYXRhIGNyZWF0ZTpjdXJyZW50X3VzZXJfZGV2aWNlX2NyZWRlbnRpYWxzIGRlbGV0ZTpjdXJyZW50X3VzZXJfZGV2aWNlX2NyZWRlbnRpYWxzIHVwZGF0ZTpjdXJyZW50X3VzZXJfaWRlbnRpdGllcyIsImd0eSI6InBhc3N3b3JkIiwiYXpwIjoiQWE0YVF6dXB3cGtWejJiVUtDYTlzaU1aNVdhU3EzazAifQ.ARq92XoBZZ4p88VCwpCnQCD_yTY31Uv03Y3pV5q97TqRqIWV6hBgh_FvePzoKKsY-fBpP88ZmkYpoS_yiCkB2IGa83UIN8DkQ6c4rPt9wDBdy0dZXJyR9vTyZq7qa3gmLxaBtFW7XlOmCLsTJaiwNhlizfrDgCKrjOGJb8NIcE2yqU7-SMqIG6xJIM5Ux_M0OcfMWfnsUqKzMgfmt__VaIMHVr_lscFPNg048-stxKQFXejSvQ3eRY9Dyt7IkKff1D30ujTvFPbsITyIKgalOFETNaAE33Y-Yh7gDPB1dVhxnsme4a37I6UY5KavE-iChDVnjUoq7lK-SzPrPp4l7A
